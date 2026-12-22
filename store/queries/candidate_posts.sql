@@ -1,22 +1,22 @@
 -- name: CreateCandidatePost :exec
 INSERT INTO
-candidate_posts (
-    uri,
-    actor_did,
-    created_at,
-    indexed_at,
-    hashtags,
-    has_media,
-    has_video,
-    raw,
-    self_labels
-)
+    candidate_posts (
+        uri,
+        actor_did,
+        created_at,
+        indexed_at,
+        hashtags,
+        has_media,
+        has_video,
+        raw,
+        self_labels
+    )
 VALUES
-($1, $2, $3, $4, $5, $6, $7, $8, $9);
+    ($1, $2, $3, $4, $5, $6, $7, $8, $9);
 
 -- name: SoftDeleteCandidatePost :exec
 UPDATE
-candidate_posts
+    candidate_posts
 SET
     deleted_at = NOW()
 WHERE
@@ -24,7 +24,7 @@ WHERE
 
 -- name: GetFurryNewFeed :many
 WITH args AS (
-    SELECT sqlc.narg(allowed_embeds)::TEXT [] AS allowed_embeds
+    SELECT sqlc.narg(allowed_embeds)::TEXT[] AS allowed_embeds
 )
 
 SELECT cp.*
@@ -46,8 +46,8 @@ WHERE
             -- If unspecified, do not filter.
             (
                 (
-                    COALESCE(sqlc.narg(hashtags)::TEXT [], '{}') = '{}'
-                    OR sqlc.arg(hashtags)::TEXT [] && cp.hashtags
+                    COALESCE(sqlc.narg(hashtags)::TEXT[], '{}') = '{}'
+                    OR sqlc.arg(hashtags)::TEXT[] && cp.hashtags
                 )
                 -- Allow a post to contain a text
                 OR (
@@ -57,8 +57,8 @@ WHERE
             )
             -- If any hashtags are disallowed, filter them out.
             AND (
-                COALESCE(sqlc.narg(disallowed_hashtags)::TEXT [], '{}') = '{}'
-                OR NOT sqlc.narg(disallowed_hashtags)::TEXT [] && cp.hashtags
+                COALESCE(sqlc.narg(disallowed_hashtags)::TEXT[], '{}') = '{}'
+                OR NOT sqlc.narg(disallowed_hashtags)::TEXT[] && cp.hashtags
             )
             AND (
                 CARDINALITY(args.allowed_embeds) = 0
@@ -86,7 +86,7 @@ WHERE
             )
         )
         -- Pinned DID criteria.
-        OR cp.actor_did = ANY(sqlc.arg(pinned_dids)::TEXT [])
+        OR cp.actor_did = ANY(sqlc.arg(pinned_dids)::TEXT[])
     )
     -- Remove posts newer than the cursor timestamp
     AND (cp.indexed_at < sqlc.arg(cursor_timestamp))
@@ -106,7 +106,7 @@ LIMIT 1;
 
 -- name: ListScoredPosts :many
 WITH args AS (
-    SELECT sqlc.narg(allowed_embeds)::TEXT [] AS allowed_embeds
+    SELECT sqlc.narg(allowed_embeds)::TEXT[] AS allowed_embeds
 )
 
 SELECT
@@ -126,13 +126,13 @@ WHERE
     -- Match at least one of the queried hashtags.
     -- If unspecified, do not filter.
     AND (
-        COALESCE(sqlc.narg(hashtags)::TEXT [], '{}') = '{}'
-        OR sqlc.narg(hashtags)::TEXT [] && cp.hashtags
+        COALESCE(sqlc.narg(hashtags)::TEXT[], '{}') = '{}'
+        OR sqlc.narg(hashtags)::TEXT[] && cp.hashtags
     )
     -- If any hashtags are disallowed, filter them out.
     AND (
-        COALESCE(sqlc.narg(disallowed_hashtags)::TEXT [], '{}') = '{}'
-        OR NOT sqlc.narg(disallowed_hashtags)::TEXT [] && cp.hashtags
+        COALESCE(sqlc.narg(disallowed_hashtags)::TEXT[], '{}') = '{}'
+        OR NOT sqlc.narg(disallowed_hashtags)::TEXT[] && cp.hashtags
     )
     AND (
         CARDINALITY(args.allowed_embeds) = 0
@@ -214,8 +214,8 @@ candidate_posts_recent AS (
         AND ca.status = 'approved'
         AND cp.created_at > NOW() - INTERVAL '3 days'
         AND (
-            COALESCE(sqlc.narg(disallowed_hashtags)::TEXT [], '{}') = '{}'
-            OR NOT sqlc.narg(disallowed_hashtags)::TEXT [] && cp.hashtags
+            COALESCE(sqlc.narg(disallowed_hashtags)::TEXT[], '{}') = '{}'
+            OR NOT sqlc.narg(disallowed_hashtags)::TEXT[] && cp.hashtags
         )
 ),
 

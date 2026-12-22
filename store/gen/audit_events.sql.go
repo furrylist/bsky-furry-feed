@@ -13,12 +13,12 @@ import (
 
 const createAuditEvent = `-- name: CreateAuditEvent :one
 INSERT INTO
-audit_events (
-    id, created_at, actor_did, subject_did, subject_record_uri,
-    payload
-)
+    audit_events (
+        id, created_at, actor_did, subject_did, subject_record_uri,
+        payload
+    )
 VALUES
-($1, $2, $3, $4, $5, $6)
+    ($1, $2, $3, $4, $5, $6)
 RETURNING id, actor_did, subject_did, subject_record_uri, created_at, payload
 `
 
@@ -71,7 +71,7 @@ WHERE
     )
     AND ($4::timestamptz IS NULL OR ae.created_at < $4)
     AND (
-        coalesce(cardinality($5::text []), 0) = 0
+        coalesce(cardinality($5::text[]), 0) = 0
         OR (
             'COMMENT' = any($5)
             AND payload ->> '@type' = 'type.googleapis.com/bff.v1.CommentAuditPayload'

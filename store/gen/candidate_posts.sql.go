@@ -14,19 +14,19 @@ import (
 
 const createCandidatePost = `-- name: CreateCandidatePost :exec
 INSERT INTO
-candidate_posts (
-    uri,
-    actor_did,
-    created_at,
-    indexed_at,
-    hashtags,
-    has_media,
-    has_video,
-    raw,
-    self_labels
-)
+    candidate_posts (
+        uri,
+        actor_did,
+        created_at,
+        indexed_at,
+        hashtags,
+        has_media,
+        has_video,
+        raw,
+        self_labels
+    )
 VALUES
-($1, $2, $3, $4, $5, $6, $7, $8, $9)
+    ($1, $2, $3, $4, $5, $6, $7, $8, $9)
 `
 
 type CreateCandidatePostParams struct {
@@ -58,7 +58,7 @@ func (q *Queries) CreateCandidatePost(ctx context.Context, arg CreateCandidatePo
 
 const getFurryNewFeed = `-- name: GetFurryNewFeed :many
 WITH args AS (
-    SELECT $8::TEXT [] AS allowed_embeds
+    SELECT $8::TEXT[] AS allowed_embeds
 )
 
 SELECT cp.uri, cp.actor_did, cp.created_at, cp.indexed_at, cp.is_hidden, cp.deleted_at, cp.raw, cp.hashtags, cp.has_media, cp.self_labels, cp.has_video
@@ -80,8 +80,8 @@ WHERE
             -- If unspecified, do not filter.
             (
                 (
-                    COALESCE($1::TEXT [], '{}') = '{}'
-                    OR $1::TEXT [] && cp.hashtags
+                    COALESCE($1::TEXT[], '{}') = '{}'
+                    OR $1::TEXT[] && cp.hashtags
                 )
                 -- Allow a post to contain a text
                 OR (
@@ -91,8 +91,8 @@ WHERE
             )
             -- If any hashtags are disallowed, filter them out.
             AND (
-                COALESCE($3::TEXT [], '{}') = '{}'
-                OR NOT $3::TEXT [] && cp.hashtags
+                COALESCE($3::TEXT[], '{}') = '{}'
+                OR NOT $3::TEXT[] && cp.hashtags
             )
             AND (
                 CARDINALITY(args.allowed_embeds) = 0
@@ -120,7 +120,7 @@ WHERE
             )
         )
         -- Pinned DID criteria.
-        OR cp.actor_did = ANY($5::TEXT [])
+        OR cp.actor_did = ANY($5::TEXT[])
     )
     -- Remove posts newer than the cursor timestamp
     AND (cp.indexed_at < $6)
@@ -213,7 +213,7 @@ func (q *Queries) GetPostByURI(ctx context.Context, uri string) (CandidatePost, 
 
 const listScoredPosts = `-- name: ListScoredPosts :many
 WITH args AS (
-    SELECT $9::TEXT [] AS allowed_embeds
+    SELECT $9::TEXT[] AS allowed_embeds
 )
 
 SELECT
@@ -233,13 +233,13 @@ WHERE
     -- Match at least one of the queried hashtags.
     -- If unspecified, do not filter.
     AND (
-        COALESCE($3::TEXT [], '{}') = '{}'
-        OR $3::TEXT [] && cp.hashtags
+        COALESCE($3::TEXT[], '{}') = '{}'
+        OR $3::TEXT[] && cp.hashtags
     )
     -- If any hashtags are disallowed, filter them out.
     AND (
-        COALESCE($4::TEXT [], '{}') = '{}'
-        OR NOT $4::TEXT [] && cp.hashtags
+        COALESCE($4::TEXT[], '{}') = '{}'
+        OR NOT $4::TEXT[] && cp.hashtags
     )
     AND (
         CARDINALITY(args.allowed_embeds) = 0
@@ -392,8 +392,8 @@ candidate_posts_recent AS (
         AND ca.status = 'approved'
         AND cp.created_at > NOW() - INTERVAL '3 days'
         AND (
-            COALESCE($5::TEXT [], '{}') = '{}'
-            OR NOT $5::TEXT [] && cp.hashtags
+            COALESCE($5::TEXT[], '{}') = '{}'
+            OR NOT $5::TEXT[] && cp.hashtags
         )
 ),
 
@@ -540,7 +540,7 @@ func (q *Queries) ListTestFeedPosts(ctx context.Context, arg ListTestFeedPostsPa
 
 const softDeleteCandidatePost = `-- name: SoftDeleteCandidatePost :exec
 UPDATE
-candidate_posts
+    candidate_posts
 SET
     deleted_at = NOW()
 WHERE

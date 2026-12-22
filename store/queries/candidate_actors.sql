@@ -12,9 +12,9 @@ ORDER BY
 
 -- name: CreateCandidateActor :one
 INSERT INTO
-candidate_actors (did, created_at, is_artist, comment, status, roles)
+    candidate_actors (did, created_at, is_artist, comment, status, roles)
 VALUES
-($1, $2, $3, $4, $5, $6)
+    ($1, $2, $3, $4, $5, $6)
 RETURNING *;
 
 -- name: UpdateCandidateActor :one
@@ -37,25 +37,27 @@ WHERE did = sqlc.arg(did);
 -- name: CreateLatestActorProfile :exec
 WITH
 ap AS (
-    INSERT INTO actor_profiles
-    (
-        actor_did, commit_cid, created_at, indexed_at, display_name,
-        description, self_labels
-    )
+    INSERT INTO
+        actor_profiles
+        (
+            actor_did, commit_cid, created_at, indexed_at, display_name,
+            description, self_labels
+        )
     VALUES
-    (
-        sqlc.arg(actor_did), sqlc.arg(commit_cid),
-        sqlc.arg(created_at), sqlc.arg(indexed_at),
-        sqlc.arg(display_name), sqlc.arg(description),
-        sqlc.arg(self_labels)
-    )
+        (
+            sqlc.arg(actor_did), sqlc.arg(commit_cid),
+            sqlc.arg(created_at), sqlc.arg(indexed_at),
+            sqlc.arg(display_name), sqlc.arg(description),
+            sqlc.arg(self_labels)
+        )
     ON CONFLICT (actor_did, commit_cid) DO
-    UPDATE SET
-    created_at = excluded.created_at,
-    indexed_at = excluded.indexed_at,
-    display_name = excluded.display_name,
-    description = excluded.description,
-    self_labels = excluded.self_labels
+    UPDATE
+        SET
+            created_at = excluded.created_at,
+            indexed_at = excluded.indexed_at,
+            display_name = excluded.display_name,
+            description = excluded.description,
+            self_labels = excluded.self_labels
     RETURNING actor_did, commit_cid
 )
 

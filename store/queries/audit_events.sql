@@ -17,7 +17,7 @@ WHERE
     )
     AND (sqlc.arg(created_before)::timestamptz IS NULL OR ae.created_at < sqlc.arg(created_before))
     AND (
-        coalesce(cardinality(sqlc.arg(types)::text []), 0) = 0
+        coalesce(cardinality(sqlc.arg(types)::text[]), 0) = 0
         OR (
             'COMMENT' = any(sqlc.arg(types))
             AND payload ->> '@type' = 'type.googleapis.com/bff.v1.CommentAuditPayload'
@@ -63,10 +63,10 @@ LIMIT sqlc.arg(_limit);
 
 -- name: CreateAuditEvent :one
 INSERT INTO
-audit_events (
-    id, created_at, actor_did, subject_did, subject_record_uri,
-    payload
-)
+    audit_events (
+        id, created_at, actor_did, subject_did, subject_record_uri,
+        payload
+    )
 VALUES
-($1, $2, $3, $4, $5, $6)
+    ($1, $2, $3, $4, $5, $6)
 RETURNING *;

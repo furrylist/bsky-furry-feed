@@ -7,7 +7,7 @@ WITH seq AS (SELECT NEXTVAL('post_scores_generation_seq') AS seq)
 
 INSERT INTO post_scores (uri, alg, score, generation_seq)
 SELECT
-    cp.uri AS uri,
+    cp.uri,
     'classic' AS alg,
     (
         SELECT COUNT(*)
