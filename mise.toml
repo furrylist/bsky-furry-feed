@@ -1,5 +1,5 @@
 [tools]
-go = "1.27.1"
+go = "1.27.5"
 "go:connectrpc.com/connect/cmd/protoc-gen-connect-go" = "v1.11.0"
 "go:github.com/bufbuild/buf/cmd/buf" = "1.71.0"
 "go:github.com/golang-migrate/migrate/v4/cmd/migrate" = { version = "4.19.1", tags = "postgres" }
@@ -12,7 +12,7 @@ pnpm = "9.12.3"
 python = "3.14.6"
 "pipx" = "1.7.1"
 "pipx:sqlfluff" = "4.6.1"
-golangci-lint = "2.13.2"
+golangci-lint = "2.16.0"
 prek = "0.4.14"
 "aqua:air-verse/air" = "1.67.4"
 
