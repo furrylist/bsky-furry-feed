@@ -24,7 +24,7 @@ importers:
         version: 1.2.0
       dompurify:
         specifier: ^3.0.5
-        version: 3.0.5
+        version: 3.5.2
       jose:
         specifier: ^6.2.3
         version: 6.2.10
@@ -46,7 +46,7 @@ importers:
         version: 6.14.0(magicast@0.5.5)(yaml@2.6.0)
       '@types/dompurify':
         specifier: ^3.0.2
-        version: 3.0.2
+        version: 3.2.0
       '@types/node':
         specifier: ^18.16.19
         version: 18.19.130
@@ -3412,8 +3412,9 @@ packages:
   '@types/diff-match-patch@1.0.32':
     resolution: {integrity: sha512-bPYT5ECFiblzsVzyURaNhljBH2Gh1t9LowgUwciMrNAhFewLkHT2H0Mto07Y4/3KCOGZHRQll3CTtQZ0X11D/A==}
 
-  '@types/dompurify@3.0.2':
-    resolution: {integrity: sha512-YBL4ziFebbbfQfH5mlC+QTJsvh0oJUrWbmxKMyEdL7emlHJqGR2Qb34TEFKj+VCayBvjKy3xczMFNhugThUsfQ==}
+  '@types/dompurify@3.2.0':
+    resolution: {integrity: sha512-Fgg31wv9QbLDA0SpTOXO3MaxySc4DKGLi8sna4/Utjo4r3ZRPdCt4UQee8BWr+Q5z21yifghREPJGYaEOEIACg==}
+    deprecated: This is a stub types definition. dompurify provides its own type definitions, so you do not need this installed.
 
   '@types/eslint-scope@3.7.7':
     resolution: {integrity: sha512-MzMFlSLBqNF2gcHWO0G1vP/YQyfvrxZ0bF+u7mzUdZ1/xK4A4sru+nraZz5i3iEIk1l1uyicaDVTB4QbbEkAYg==}
@@ -3525,8 +3526,8 @@ packages:
   '@types/styled-components@5.1.36':
     resolution: {integrity: sha512-pGMRNY5G2rNDKEv2DOiFYa7Ft1r0jrhmgBwHhOMzPTgCjO76bCot0/4uEfqj7K0Jf1KdQmDtAuaDk9EAs9foSw==}
 
-  '@types/trusted-types@2.0.3':
-    resolution: {integrity: sha512-NfQ4gyz38SL8sDNrSixxU2Os1a5xcdFxipAFxYEuLUlvU2uDwS4NUpsImcf1//SlWItCVMMLiylsxbmNMToV/g==}
+  '@types/trusted-types@2.0.7':
+    resolution: {integrity: sha512-ScaPdn1dQczgbl0QFTeTOmVHFULt394XJgOQNoyVhZ6r2vLnMLJfBPd53SB52T/3G36VI1/g2MZaX0cwDuXsfw==}
 
   '@types/unist@2.0.7':
     resolution: {integrity: sha512-cputDpIbFgLUaGQn6Vqg3/YsJwxUwHLO13v3i5ouxT4lat0khip9AEWxtERujXV9wxIB1EyF97BSJFt6vpdI8g==}
@@ -5133,8 +5134,8 @@ packages:
     engines: {node: '>=12'}
     deprecated: Use your platform's native DOMException instead
 
-  dompurify@3.0.5:
-    resolution: {integrity: sha512-F9e6wPGtY+8KNMRAVfxeCOHU0/NPWMSENNq4pQctuXRqqdEPW7q3CrLbR5Nse044WwacyjHGOMlvNsBe1y6z9A==}
+  dompurify@3.5.2:
+    resolution: {integrity: sha512-RvrJuC66vrhoj+qX7KJCM8b4831WYkav0NakRZhnAT283CIBYTfl87wAkqO6r9OPKJDoaNcMexNQRIDW94azOg==}
 
   dot-prop@10.2.0:
     resolution: {integrity: sha512-BTJ9aZYL3vCfZlZOBLy9v8TUqWGQ0pzFnygKwFZt5udj6viBoFIBviKPUoZLDCPn1FoXffv6McQFDenrm5Krfw==}
@@ -13106,9 +13107,9 @@ snapshots:
 
   '@types/diff-match-patch@1.0.32': {}
 
-  '@types/dompurify@3.0.2':
+  '@types/dompurify@3.2.0':
     dependencies:
-      '@types/trusted-types': 2.0.3
+      dompurify: 3.5.2
 
   '@types/eslint-scope@3.7.7':
     dependencies:
@@ -13222,7 +13223,8 @@ snapshots:
       '@types/react': 18.0.25
       csstype: 3.2.3
 
-  '@types/trusted-types@2.0.3': {}
+  '@types/trusted-types@2.0.7':
+    optional: true
 
   '@types/unist@2.0.7': {}
 
@@ -15232,7 +15234,9 @@ snapshots:
     dependencies:
       webidl-conversions: 7.0.0
 
-  dompurify@3.0.5: {}
+  dompurify@3.5.2:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
 
   dot-prop@10.2.0:
     dependencies:
