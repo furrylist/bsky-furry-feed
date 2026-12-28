@@ -11,7 +11,7 @@
     "lint": "eslint ."
   },
   "devDependencies": {
-    "@nuxt/eslint-config": "^0.1.1",
+    "@nuxt/eslint-config": "^0.7.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@types/dompurify": "^3.0.2",
     "@types/node": "^18.16.19",
