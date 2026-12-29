@@ -380,7 +380,7 @@ similar_users AS (
     UNION ALL
 
     -- Fallback to get 100 random users until there is a single like by the user.
-    SELECT
+    (SELECT
         ca.did,
         0 AS shared_likes
     FROM candidate_actors AS ca
@@ -389,7 +389,7 @@ similar_users AS (
         AND ca.did != $4
         AND NOT EXISTS (SELECT 1 FROM my_recent_likes)
     ORDER BY RANDOM()
-    LIMIT 100
+    LIMIT 100)
 ),
 
 candidate_posts_recent AS (
